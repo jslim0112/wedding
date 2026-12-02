@@ -4,7 +4,7 @@ A one-page invitation for **Lim Jet Sheng & Liew Mei Yean**, Saturday 13 March 2
 Jaya Homestay Kluang. Guests read the details and reserve their seats; the replies land in
 Supabase.
 
-Live at **https://jslim0112.github.io/wedding/** once deployed.
+Live at **https://jxy0313.com/** once deployed.
 
 This README assumes you have used GitHub but do not write code. Nothing here needs you to
 understand the code — every change you are likely to want is one line in one file.
@@ -85,7 +85,7 @@ It can also do two other jobs, if you open a terminal in this folder:
 | `run-local.bat check` | Checks Node and your Supabase keys, then exits without starting anything. |
 
 **Testing on your actual phone.** The dev server prints two addresses. The **Network** one
-(something like `http://192.168.0.2:5173/wedding/`) works from any phone on the same Wi-Fi.
+(something like `http://192.168.0.2:5173/`) works from any phone on the same Wi-Fi.
 Use it — most guests will open this on a phone, so that is the version worth checking.
 
 Press **Ctrl+C** in the black window to stop the server, then answer `Y`.
@@ -269,8 +269,9 @@ branch"). Then **Actions** tab → re-run the latest workflow, or just push any 
 about a minute and hard-refresh with Ctrl+Shift+R.
 
 **The site is blank but the asset paths look right.**
-`base` in `vite.config.js` must match the repo name — it is `'/wedding/'`. If you rename the
-repo or add a custom domain, update it (a custom domain uses `'/'`).
+`base` in `vite.config.js` should be `'./'`. That relative setting is what lets the same site
+work at `jxy0313.com` and at `jslim0112.github.io/wedding/` without changes. If someone has
+set it to an absolute path like `'/wedding/'`, the site only works at that exact address.
 
 **RSVPs are not saving.**
 Check, in order: did you run `schema.sql`; are both repo secrets spelled exactly
