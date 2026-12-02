@@ -188,6 +188,9 @@ export function buildIcs({ title, description, location, startISO, endISO, url }
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
+    // An identifier, not a link - leave it alone when the domain changes. A
+    // guest who adds the event twice gets it replaced rather than duplicated
+    // only while this stays the same.
     `UID:kluang-wedding-${toIcsStamp(startISO)}@jslim0112.github.io`,
     `DTSTAMP:${toIcsStamp(new Date().toISOString())}`,
     `DTSTART:${toIcsStamp(startISO)}`,

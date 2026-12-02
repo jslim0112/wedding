@@ -27,11 +27,6 @@ import photo_2020 from './assets/gallery/2020.jpg'
 --------------------------------------------------------------------------- */
 
 export const config = {
-  site: {
-    // Used for absolute links. Keep the trailing slash.
-    url: 'https://jslim0112.github.io/wedding/',
-  },
-
   couple: {
     // Order here is the order they appear on the page.
     groom: {

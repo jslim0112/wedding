@@ -2,20 +2,32 @@ import { config } from '../config'
 import { buildIcs, downloadIcs, googleCalendarUrl } from './format'
 
 /**
+ * The address the guest is reading the invitation at, taken from the browser
+ * rather than written down anywhere, so moving the site to another domain
+ * needs no edit here. The query string and #anchor are dropped: a link that
+ * arrived carrying ?fbclid=... should not pass that on into the calendar.
+ */
+function siteUrl() {
+  if (typeof window === 'undefined') return ''
+  return window.location.origin + window.location.pathname
+}
+
+/**
  * The one description of the day that every calendar button uses. Written here
  * rather than in a component because two places offer the invitation - the
  * details section and the RSVP confirmation - and the wording, the venue and
  * the hours must not drift apart between them.
  */
 function weddingEvent() {
-  const { wedding, venue, couple, site } = config
+  const { wedding, venue, couple } = config
+  const url = siteUrl()
   return {
     title: `${couple.groom.first} & ${couple.bride.first}’s Wedding`,
-    description: `See you soon! ${site.url}`,
+    description: url ? `See you soon! ${url}` : 'See you soon!',
     location: `${venue.name}, ${venue.address}`,
     startISO: wedding.startISO,
     endISO: wedding.endISO,
-    url: site.url,
+    url,
   }
 }
 
